@@ -1,11 +1,35 @@
 import { useState } from 'react';
-import { Search } from 'lucide-react';
-import { numberMap } from './numberMap';
+import { Search, RotateCcw } from 'lucide-react';
 
 export default function NumberLookup() {
   const [inputValue, setInputValue] = useState('');
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
+
+  const numberMap = {
+    "19135110008": 1,
+    "19135110009": 2,
+    "19135110010": 3,
+    "19135110053": 4,
+    "19135110065": 5,
+    "19135110076": 6,
+    "19135110099": 7,
+    "19135110142": 8,
+    "19135110140": 9,
+    "19135110144": 10,
+    "19135110162": 11,
+    "19135110178": 12,
+    "19135110194": 13,
+    "19135110240": 14,
+    "19135110243": 15,
+    "19135110244": 16,
+    "19135110291": 17,
+    "19135110308": 18,
+    "19135110309": 19,
+    "19135110312": 20,
+    "19135110321": 21,
+    "19135110332": 22
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -24,6 +48,12 @@ export default function NumberLookup() {
     } else {
       setError('Number not found');
     }
+  };
+
+  const handleReset = () => {
+    setInputValue('');
+    setResult(null);
+    setError('');
   };
 
   return (
@@ -61,17 +91,14 @@ export default function NumberLookup() {
           </div>
 
           {result !== null && (
-            <div className="bg-gradient-to-r from-green-50 to-emerald-50 border-2 border-green-200 rounded-3xl p-10 text-center animate-fade-in space-y-4">
+            <div className="bg-gradient-to-r from-green-50 to-emerald-50 border-2 border-green-200 rounded-3xl p-10 text-center animate-fade-in space-y-6">
               <p className="text-xl text-green-600 font-semibold mb-3">Serial Number</p>
               <p className="text-8xl font-bold text-green-700">{result}</p>
               <button
-                onClick={() => {
-                  setInputValue('');
-                  setResult(null);
-                  setError('');
-                }}
-                className="mt-6 text-green-600 hover:text-green-700 font-semibold text-lg underline"
+                onClick={handleReset}
+                className="inline-flex items-center justify-center gap-3 bg-gradient-to-r from-green-500 to-emerald-600 text-white px-8 py-4 rounded-xl font-semibold text-xl shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200"
               >
+                <RotateCcw className="w-6 h-6" />
                 Search Another
               </button>
             </div>
